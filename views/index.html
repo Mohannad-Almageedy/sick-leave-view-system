@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحة - منصة الخدمات الصحية</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+
+    </style>
+</head>
+<body>
+   <header class="header">
+    <div class="container">
+        <div class="nav-wrapper">
+            <!-- أيقونة القائمة في الجانب الأيمن للجوال -->
+            <button class="mobile-menu" onclick="toggleMobileNav()" aria-label="فتح القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+          
+            
+            <!-- القائمة العادية (للكمبيوتر) -->
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#" class="nav-link">الرئيسية</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">الخدمات</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link active">الاستعلامات</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">الأسئلة الشائعة</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">تواصل معنا</a></li>
+                </ul>
+            </nav>
+            
+            <!-- أزرار التسجيل (للكمبيوتر) -->
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline">إنشاء حساب</a>
+                <a href="#" class="btn btn-primary">تسجيل الدخول</a>
+            </div>
+        </div>
+
+
+          <!-- الشعار في المنتصف -->
+            <div class="logo">
+                <a href="#" class="logo-link">
+                    <img src="assets/images/seha1.png" alt="صحة" class="logo-img">
+                </a>
+            </div>
+
+
+
+        <!-- القائمة الجوال -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#" id="main">الرئيسية</a>
+            <a href="#">الخدمات</a>
+            <a href="#" class="active">الاستعلامات</a>
+            <a href="#">الأسئلة الشائعة</a>
+            <a href="#">تواصل معنا</a>
+            <a href="#" class="mobile-signin">تسجيل الدخول</a>
+
+            
+        </div>
+    </div>
+    
+    <!-- Overlay للنقر خارج القائمة -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileNav()"></div>
+</header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="inquiry-section">
+                <h1 class="page-title">الإجازات المرضية</h1>
+                <p class="page-description">
+                    خدمة الاستعلام عن الإجازات المرضية تتيح لك الاستعلام عن حالة طلبك للإجازة ويمكنك طباعتها عن طريق تطبيق صحتي
+                </p>
+                
+                <form class="inquiry-form" id="inquiryForm">
+                    <div class="form-group">
+                        <input type="text" 
+                               id="leaveNumber" 
+                               class="form-input" 
+                               placeholder="رمز الخدمة"
+                               required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="text" 
+                               id="idNumber" 
+                               class="form-input" 
+                               placeholder="رقم الهوية / الإقامة"
+                               required>
+                    </div>
+                     <div id="result" class="result"></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-submit" onclick="handleCheckLeave()">استعلام</button>
+                    </div>
+                </form>
+                
+                <div class="back-link">
+                    <a href="#" class="btn btn-back">رجوع للاستعلامات</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+            <div class="footer-logo">
+  <img src="assets/images/seha1.png" alt="صحة" class="footer-logo-img">
+  
+  <div class="divider"></div>
+  
+  <div class="logo-text">
+    <span class="ar-text">صحة</span>
+    <span class="en-text">Seha</span>
+  </div>
+</div>
+
+                    <p class="footer-description">
+                        منصة صحة تخدم جميع المنشآت الطبية من خلال تقديم الخدمات الصحية إلكترونياً لجميع المنشآت الطبية وتسعى إلى توحيد وأتمتة الإجراءات والخدمات بما في ذلك رفع جودة الأداء وخفض التكاليف.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">القائمة الرئيسية</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">الخدمات</a></li>
+                        <li><a href="#" class="footer-link">الاستعلامات</a></li>
+                        <li><a href="#" class="footer-link">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="footer-link">تواصل معنا</a></li>
+                    </ul>
+                </div>
+            
+                
+                <!-- <div class="footer-section">
+                    <h3 class="footer-title">تواصل معنا</h3>
+                    <div class="contact-info">
+                        <p class="contact-item">
+                            <a href="tel:920002005" class="contact-link">920002005</a>
+                        </p>
+                        <p class="contact-item">
+                            <a href="mailto:support@seha.sa" class="contact-link">support@seha.sa</a>
+                        </p>
+                        <p class="contact-item">
+                            <a href="tel:920002005" class="contact-link">920002005</a>
+                        </p>
+                        <p class="work-hours">أوقات العمل: الأحد حتى الخميس 8 ص - 11م</p>
+                    </div>
+                    
+                    <div class="social-media">
+                        <a href="#" class="social-link">
+                            <img src="../assets/images/youtube-icon.png" alt="يوتيوب" class="social-icon">
+                        </a>
+                    </div>
+                </div> -->
+
+
+
+
+
+
+<div class="footer-section contact-section">
+  <h3 class="footer-title">تواصل معنا</h3>
+
+  <div class="contact-content">
+    <!-- الجهة اليمنى: معلومات التواصل -->
+    <div class="contact-info">
+      <p class="contact-item">
+        <img src="assets/images/phone-icon.png" alt="هاتف" class="contact-icon">
+        <a href="tel:920002005" class="contact-link">920002005</a>
+      </p>
+      <p class="contact-item">
+        <img src="assets/images/email-icon.png" alt="بريد" class="contact-icon">
+        <a href="mailto:support@seha.sa" class="contact-link">support@seha.sa</a>
+      </p>
+      <p class="contact-item">
+        <img src="assets/images/whatsapp-icon.png" alt="واتساب" class="contact-icon">
+        <a href="tel:920002005" class="contact-link">920002005</a>
+      </p>
+      <p class="work-hours">أوقات العمل: الأحد حتى الخميس 8 ص - 11 م</p>
+    </div>
+
+    <!-- الجهة اليسرى: الشعارات -->
+    <div class="contact-logos">
+      <img src="assets/images/moh-logo.png" alt="وزارة الصحة" class="org-logo">
+      <img src="assets/images/lean-logo.png" alt="لين" class="org-logo">
+    </div>
+  </div>
+
+  <!-- أسفل: السوشيال ميديا -->
+  <div class="social-media">
+    <a href="#" class="social-link">
+      <img src="assets/images/youtube-icon.png" alt="يوتيوب" class="social-icon">
+    </a>
+     <a href="#" class="social-link">
+      <img src="assets/images/youtube-icon.png" alt="منصةاكس" class="social-icon">
+    </a>
+  </div>
+</div>
+
+
+
+
+
+
+
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">منصة صحة معتمدة من قبل وزارة الصحة © 2025</p>
+                <div class="footer-bottom-links">
+                    <a href="#" class="footer-bottom-link">سياسة الخصوصية وشروط الاستخدام</a>
+                    <a href="#" class="footer-bottom-link">دليل الاستخدام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- <script src="assets/js/InquiryModel.js"></script>
+    <script src="assets/js/InquiryController.js"></script>
+    <script src="assets/js/app.js"></script> -->
+    <script src="../controllers/controller.js"></script>
+     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        // تبديل عرض/إخفاء قائمة الجوال
+        function toggleMobileNav() {
+            const mobileNav = document.getElementById("mobileNav");
+            const mobileOverlay = document.getElementById("mobileOverlay");
+            const isActive = mobileNav.classList.contains("active");
+            
+            if (isActive) {
+                closeMobileNav();
+            } else {
+                openMobileNav();
+            }
+        }
+        
+        function openMobileNav() {
+            const mobileNav = document.getElementById("mobileNav");
+            const mobileOverlay = document.getElementById("mobileOverlay");
+            
+            mobileNav.classList.add("active");
+            mobileOverlay.classList.add("active");
+            document.body.style.overflow = "hidden"; // منع التمرير
+        }
+        
+        function closeMobileNav() {
+            const mobileNav = document.getElementById("mobileNav");
+            const mobileOverlay = document.getElementById("mobileOverlay");
+            
+            mobileNav.classList.remove("active");
+            mobileOverlay.classList.remove("active");
+            document.body.style.overflow = ""; // إعادة التمرير
+        }
+        
+        // إغلاق القائمة عند النقر على الروابط
+        document.querySelectorAll(".mobile-nav a").forEach(link => {
+            link.addEventListener("click", () => {
+                closeMobileNav();
+            });
+        });
+        
+        // إغلاق القائمة عند الضغط على مفتاح Escape
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeMobileNav();
+            }
+        });
+        
+        // منع إغلاق القائمة عند النقر داخلها
+        document.getElementById("mobileNav").addEventListener("click", function(event) {
+            event.stopPropagation();
+        });
+    </script>
+</body>
+</html>
+
